@@ -23,6 +23,8 @@ def create_main_window(start_url: str = "https://www.google.com") -> QMainWindow
 	browser.setUrl(QUrl(start_url))
 
 	window.setCentralWidget(browser)
-	window.resize(1024, 768)
+	window.resize(768, 768)     # 👈 Set size here
+
+
 
 	return window
