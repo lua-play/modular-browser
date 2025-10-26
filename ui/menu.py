@@ -15,7 +15,10 @@ def create_menu_bar(window, tabs):
 
     # Help
     help_menu = QMenu("Help", window)
-    help_menu.addAction(QAction("About", window, triggered=lambda: tabs.currentWidget().setUrl(QUrl("https://yourdomain.com/about"))))
+    # Open an internal About dialog instead of navigating the active tab to an
+    # external URL. Previously this navigated to a placeholder domain which
+    # may be redirecting to unwanted sites.
+    help_menu.addAction(QAction("About", window, triggered=lambda: show_about_dialog(window)))
 
     # Settings
     settings_menu = QMenu("⚙️ Settings", window)
@@ -35,5 +38,22 @@ def show_settings_dialog(parent):
     close_btn = QPushButton("Close")
     close_btn.clicked.connect(dialog.close)
     layout.addWidget(close_btn)
+    dialog.setLayout(layout)
+    dialog.exec_()
+
+def show_about_dialog(parent):
+    dialog = QDialog(parent)
+    dialog.setWindowTitle("About This Browser")
+
+    layout = QVBoxLayout()
+    layout.addWidget(QLabel("<h2>Modular Python Browser</h2>"))
+    layout.addWidget(QLabel("Version 1.0"))
+    layout.addWidget(QLabel("Built with PyQt5 and PyQtWebEngine"))
+    layout.addWidget(QLabel("Created by Matthew"))
+
+    close_btn = QPushButton("Close")
+    close_btn.clicked.connect(dialog.close)
+    layout.addWidget(close_btn)
+
     dialog.setLayout(layout)
     dialog.exec_()
